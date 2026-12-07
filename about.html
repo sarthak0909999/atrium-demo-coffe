@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-type="product">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atrium — About</title>
+<meta name="description" content="How Atrium buys coffee: one farm, one lot, one harvest, cupped at origin and roasted after you order.">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="other">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235B1A1A'/%3E%3Ccircle cx='16' cy='8' r='2' fill='%23F2EDE5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23F2EDE5'/%3E%3Ccircle cx='16' cy='24' r='2' fill='%23F2EDE5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--oxblood:#5B1A1A;--bone:#F2EDE5;--paper:#FAF6EE;--ink:#16110E;--linen:#E8DDC9;--verdigris:#4A6B5E;--ember:#C84A1F;--radius:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bone);color:var(--ink);font-family:'Instrument Sans',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;line-height:1.08}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+nav{position:sticky;top:0;z-index:10;background:rgba(242,237,229,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linen)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.wordmark{font-family:'Fraunces',serif;font-size:22px;font-weight:600}.wordmark span{color:var(--oxblood)}
+.nav-links{display:flex;gap:28px;font-size:14px;font-weight:500}
+header{padding:80px 0 56px}
+h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.02em;max-width:14em}
+h1 em{font-style:italic;color:var(--oxblood)}
+.lede{margin-top:24px;font-size:18px;color:#4a423b;max-width:48ch}
+section{padding:56px 0}
+.kicker{color:var(--oxblood);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.grid img{width:100%;height:380px;object-fit:cover;border-radius:var(--radius)}
+.rules{counter-reset:r}
+.rules li{list-style:none;counter-increment:r;display:grid;grid-template-columns:48px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--linen)}
+.rules li::before{content:counter(r,decimal-leading-zero);font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--oxblood);padding-top:4px}
+.rules h3{font-size:20px}
+.rules p{margin-top:6px;font-size:15px;color:#4a423b}
+.docs{background:var(--linen)}
+.docs .box{background:var(--paper);border-radius:var(--radius);padding:28px 32px}
+.docs a{text-decoration:underline;text-decoration-color:var(--verdigris)}
+footer{padding:56px 0 40px;color:#6b6157;font-size:14px;border-top:1px solid var(--linen)}
+.legal{padding-top:24px;border-top:1px dashed var(--linen);display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.nav-links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="wordmark" href="index.html">Atrium<span>.</span></a>
+  <div class="nav-links"><a href="index.html#lots">Lots</a><a href="index.html#origins">Origins</a><a href="index.html#subscribe">Subscribe</a><a href="about.html">About</a></div>
+  <a class="nav-links" href="index.html#lots" style="border:1px solid var(--ink);border-radius:999px;padding:6px 16px">Shop</a>
+</div></nav>
+
+<header class="wrap">
+  <h1>We buy one lot, cup it with the producer, and wait for it to sell out before we look again.</h1>
+  <p class="lede">Atrium started in 2024 out of a cupping room in Brooklyn. The model is small on purpose: three lots on the shelf at most, each one the whole harvest story of a single farm.</p>
+</header>
+
+<section class="wrap">
+  <div class="grid">
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=80" alt="Roasting">
+    <div>
+      <p class="mono kicker">How buying works</p>
+      <ul class="rules">
+        <li><div><h3>Cup at origin</h3><p>We travel for the table: candidate lots, with the producer, before any contract.</p></div></li>
+        <li><div><h3>Contract one lot</h3><p>A single lot ID per contract. If the lot sells out, it stays out until next harvest.</p></div></li>
+        <li><div><h3>Benchmark per lot</h3><p>Sample roasts against the lot's own samples, until the profile earns the roast.</p></div></li>
+        <li><div><h3>Publish the paperwork</h3><p>Export sheet, farm record, and contract number live on every lot's page.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="docs"><div class="wrap">
+  <div class="box grid" style="gap:48px">
+    <div>
+      <p class="mono kicker">Paperwork</p>
+      <h2 style="font-size:26px">Documents behind lot 07</h2>
+      <p style="margin-top:12px;color:#4a423b">Each lot's page carries the export sheet, the farm record, and the contract. If any of it is missing, the lot doesn't go on sale.</p>
+    </div>
+    <div style="align-self:center">
+      <p style="font-size:15px;line-height:2"><a href="#">Export sheet, lot 07 (PDF)</a><br><a href="#">Farm record, Birhanu Choche</a><br><a href="#">Contract Nº 07/26</a></p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="wrap" style="padding:0">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:32px">
+      <div><h4 class="mono" style="color:var(--oxblood);margin-bottom:10px">Visit</h4><p>Grand St, Brooklyn NY<br>Thu–Sun, 8–16</p></div>
+      <div><h4 class="mono" style="color:var(--oxblood);margin-bottom:10px">Contact</h4><p><a href="mailto:hello@atrium.example">hello@atrium.example</a><br>Wholesale enquiries</p></div>
+      <div><h4 class="mono" style="color:var(--oxblood);margin-bottom:10px">Home</h4><p><a href="index.html">Current lots</a><br><a href="index.html#subscribe">Subscription</a></p></div>
+    </div>
+    <div class="legal"><span>© 2026 Atrium Coffee LLC</span><span>ONE FARM · ONE LOT · ONE HARVEST</span></div>
+  </div>
+</div></footer>
+</body>
+</html>

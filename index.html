@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" data-type="product">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F2EDE5">
+<title>Atrium — Single-lot coffee, roasted after you order</title>
+<meta name="page-type" content="product">
+<meta name="site-kind" content="other">
+<meta name="description" content="Atrium sells single-lot specialty coffee: one farm, one lot, one harvest per bag. Roasted in Brooklyn after you order, shipped 24–48 h later with the roast date on the bag.">
+<link rel="canonical" href="https://atrium.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atrium — single-lot coffee, roasted after you order">
+<meta property="og:description" content="Every bag traces to one farm, one lot, one harvest. Roasted after you order in Brooklyn, NY.">
+<meta property="og:url" content="https://atrium.example/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1200&h=630&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235B1A1A'/%3E%3Ccircle cx='16' cy='8' r='2' fill='%23F2EDE5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23F2EDE5'/%3E%3Ccircle cx='16' cy='24' r='2' fill='%23F2EDE5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --oxblood:#5B1A1A; --bone:#F2EDE5; --paper:#FAF6EE; --ink:#16110E;
+  --linen:#E8DDC9; --verdigris:#4A6B5E; --ember:#C84A1F;
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:'Instrument Sans',sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;line-height:1.08}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+img{display:block}
+
+/* perforated divider */
+.perf::after{content:"";display:block;height:14px;margin:32px -32px 0;
+  background-image:radial-gradient(circle,var(--oxblood) 1.4px,transparent 1.6px);
+  background-size:9px 14px;background-position:center;opacity:.5}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(242,237,229,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linen)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.wordmark{font-family:'Fraunces',serif;font-size:22px;font-weight:600}
+.wordmark span{color:var(--oxblood)}
+.nav-links{display:flex;gap:28px;font-size:14px;font-weight:500;position:relative}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--oxblood);transition:width .2s ease}
+.nav-links a:hover::after{width:100%}
+.cart{border:1px solid var(--ink);border-radius:999px;padding:6px 16px;font-size:13px;transition:transform .15s ease,background .15s,color .15s}
+.cart:hover{background:var(--ink);color:var(--bone);transform:translateY(-1px)}
+.cart:active{transform:translateY(0) scale(.97)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;padding:96px 0 80px;align-items:center}
+h1{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--oxblood)}
+.hero p.lede{margin-top:24px;font-size:18px;color:#4a423b;max-width:42ch}
+.hero-meta{margin-top:36px;display:flex;gap:40px}
+.hero-meta span{display:block;color:var(--verdigris)}
+.hero-cta{margin-top:40px;display:flex;gap:14px}
+.btn{font-family:'Instrument Sans';font-weight:600;font-size:15px;padding:14px 28px;border-radius:999px;cursor:pointer;border:1px solid transparent;transition:transform .15s ease,background .15s,color .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1.5px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.primary{background:var(--ember);color:#fff;box-shadow:0 1px 0 rgba(22,17,14,.15)}
+.btn.primary:hover{background:#a83c18;box-shadow:0 6px 16px -6px rgba(200,74,31,.55)}
+.btn.ghost{background:transparent;border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bone)}
+
+/* hero entrance */
+.enter{opacity:0;transform:translateY(14px);animation:enter .7s ease forwards}
+.enter.d1{animation-delay:.08s}.enter.d2{animation-delay:.18s}.enter.d3{animation-delay:.28s}
+@keyframes enter{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.enter{animation:none;opacity:1;transform:none}}
+
+/* lot card */
+.lot-card{background:var(--paper);border:1px solid var(--linen);border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 70px -30px rgba(22,17,14,.3);position:relative;transition:transform .2s ease,box-shadow .2s ease}
+.lot-card:hover{transform:translateY(-2px);box-shadow:0 34px 80px -30px rgba(22,17,14,.35)}
+.lot-card img{width:100%;height:190px;object-fit:cover}
+.lot-card .tag{position:absolute;top:34px;bottom:0;left:0;width:12px;
+  background-image:radial-gradient(circle,var(--linen) 2.6px,transparent 2.8px);background-size:12px 22px;background-position:center}
+.lot-card .inner{padding:20px 32px 28px 28px}
+.lot-no{color:var(--verdigris)}
+.lot-name{font-size:30px;margin-top:6px}
+dl{margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;font-size:14px}
+dt{color:#6b6157}
+dd{font-weight:500}
+dd.g{color:var(--verdigris)}
+.price-row{margin-top:24px;padding-top:18px;border-top:1px dashed var(--linen);display:flex;justify-content:space-between;align-items:center}
+.price{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:500}
+
+/* photo band */
+.band{padding:0 0 24px}
+.band-strip{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px}
+.band-strip figure{overflow:hidden;border-radius:var(--radius)}
+.band-strip img{width:100%;height:300px;object-fit:cover;transition:transform .4s ease}
+.band-strip figure:hover img{transform:scale(1.03)}
+
+/* principles */
+section{padding:72px 0}
+.kicker{color:var(--oxblood);margin-bottom:20px}
+.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 64px;counter-reset:pr}
+.principles li{list-style:none;counter-increment:pr;display:grid;grid-template-columns:48px 1fr;gap:16px;padding-top:20px;border-top:1px solid var(--linen)}
+.principles li::before{content:counter(pr,decimal-leading-zero);font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--oxblood);padding-top:4px}
+.principles h3{font-size:22px}
+.principles p{margin-top:6px;color:#4a423b;font-size:15px}
+
+/* current lots — photo rows */
+.lot-row{display:grid;grid-template-columns:150px 90px 1fr auto auto;gap:28px;align-items:center;padding:20px 16px 20px 12px;border-top:1px solid var(--linen);border-radius:8px;cursor:pointer;transition:transform .2s ease,background .2s,box-shadow .2s}
+.lot-row:last-child{border-bottom:1px solid var(--linen)}
+.lot-row:hover{background:var(--paper);transform:translateY(-2px);box-shadow:0 12px 30px -18px rgba(22,17,14,.3)}
+.lot-photo{overflow:hidden;border-radius:6px}
+.lot-photo img{width:150px;height:96px;object-fit:cover;transition:transform .4s ease}
+.lot-row:hover .lot-photo img{transform:scale(1.04)}
+.lot-row h3{font-size:24px}
+.lot-row .spec{color:var(--verdigris)}
+.lot-detail{grid-column:3/-1;max-height:0;overflow:hidden;transition:max-height .2s ease,color .2s;color:#4a423b;font-size:14px}
+.lot-row:hover .lot-detail{max-height:80px}
+.lot-detail p{padding-top:10px}
+
+/* origins */
+.map-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.globe{width:100%;height:auto}
+.globe circle.dot{fill:var(--oxblood);opacity:.35;transition:opacity .25s}
+.globe .pin{fill:var(--ember);transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.globe .region{fill:none;stroke:var(--oxblood);stroke-width:1.2;opacity:0;transition:opacity .25s}
+.origin-row{display:flex;align-items:baseline;gap:20px;padding:18px 0;border-top:1px solid var(--linen);transition:padding-left .2s ease}
+.origin-row:hover{padding-left:10px}
+.origin-row:last-child{border-bottom:1px solid var(--linen)}
+.origin-row h3{font-size:20px;flex:1}
+.origin-row .coords{color:var(--verdigris)}
+.origin-row .lnk{color:var(--oxblood);opacity:0;transition:opacity .2s}
+.origin-row:hover .lnk{opacity:1}
+
+/* sub tiers */
+.tiers{display:grid;grid-template-columns:1fr;gap:1px;background:var(--linen);border:1px solid var(--linen);border-radius:var(--radius);overflow:hidden}
+.tier{background:var(--paper);padding:26px 36px;display:grid;grid-template-columns:220px 1fr auto;gap:32px;align-items:center}
+.tier h3{font-size:24px}
+.tier .freq{color:var(--verdigris)}
+.price-lg{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:500}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.step .num{font-family:'Fraunces',serif;font-size:48px;color:var(--oxblood);opacity:.25}
+.step h3{font-size:19px;margin-top:8px}
+.step p{margin-top:8px;font-size:14px;color:#4a423b}
+
+/* press */
+.press{background:var(--linen)}
+.press blockquote{font-family:'Fraunces',serif;font-size:clamp(24px,3vw,36px);line-height:1.3;max-width:26em;font-style:italic}
+.press cite{display:block;margin-top:28px;font-family:'Instrument Sans';font-style:normal;font-size:14px;color:var(--verdigris)}
+
+/* footer */
+footer{padding:64px 0 40px;color:#6b6157;font-size:14px}
+.foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:48px}
+footer h4{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--oxblood);margin-bottom:14px}
+footer li{list-style:none;margin-top:6px}
+footer a:hover{color:var(--oxblood)}
+.legal{padding-top:24px;border-top:1px dashed var(--linen);display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em}
+
+/* scroll reveal */
+.reveal.in{animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.reveal.in{animation:none}}
+
+/* email capture */
+.camp{background:var(--linen);text-align:left}
+.camp p{max-width:52ch;color:#4a423b;margin-bottom:24px}
+.camp form{display:flex;gap:10px;max-width:480px}
+.camp input{flex:1;min-width:0;border:1px solid var(--ink);background:var(--paper);border-radius:999px;padding:13px 20px;font-family:'Instrument Sans';font-size:16px;color:var(--ink)}
+.camp input:focus{outline:2px solid var(--verdigris);outline-offset:2px}
+.camp .ok{margin-top:14px;color:var(--verdigris);font-size:14px;display:none}
+
+/* modal + drawer */
+.scrim{position:fixed;inset:0;background:rgba(22,17,14,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.scrim.open{opacity:1;pointer-events:auto}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-48%);width:min(560px,calc(100vw - 32px));background:var(--paper);border-radius:var(--radius);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-height:86vh;overflow:auto}
+.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal img{width:100%;height:220px;object-fit:cover;border-radius:var(--radius) var(--radius) 0 0}
+.modal .inner{padding:28px 32px;position:relative}
+.drawer .item span{min-width:0}
+.drawer .item{flex-wrap:wrap}
+.modal .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border:1px solid var(--linen);border-radius:999px;background:var(--paper);cursor:pointer;font-size:16px;line-height:1}
+.modal .x:hover{background:var(--ink);color:var(--bone)}
+.modal dl{grid-template-columns:110px 1fr}
+.docs{margin-top:18px;padding-top:16px;border-top:1px dashed var(--linen);font-size:14px}
+.docs a{text-decoration:underline;text-decoration-color:var(--verdigris)}
+
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,calc(100vw - 12px));background:var(--paper);z-index:60;transform:translateX(100%);transition:transform .25s ease;padding:28px;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(22,17,14,.15)}
+.drawer.open{transform:none}
+.drawer h3{font-size:24px}
+.drawer .items{flex:1;margin-top:20px}
+.drawer .item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--linen);font-size:14px}
+.drawer .item b{font-weight:500}
+.drawer .empty{color:#6b6157;font-size:14px;margin-top:20px}
+.drawer .total{display:flex;justify-content:space-between;padding-top:16px;border-top:1px dashed var(--linen);margin-bottom:16px;font-family:'JetBrains Mono',monospace;font-size:16px}
+.drawer .note{font-size:12px;color:#6b6157;margin-top:10px}
+.drawer .x{position:absolute;top:20px;right:20px;width:34px;height:34px;border:1px solid var(--linen);border-radius:999px;background:var(--paper);cursor:pointer}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:56px 0}
+  .principles{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .tier{grid-template-columns:1fr;gap:12px}
+  .lot-row{grid-template-columns:110px 1fr auto}
+  .lot-row .num{display:none}
+  .lot-detail{grid-column:2/4}
+  .map-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .band-strip img{height:180px}
+}
+@media (max-width:520px){
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{text-align:center}
+  .camp form{flex-direction:column}
+  .camp form .btn{width:100%}
+  .modal img{height:150px}
+  .modal .inner{padding:22px 20px}
+  .modal dl{grid-template-columns:100px 1fr}
+  .drawer{padding:20px;width:100vw}
+  .lot-row{grid-template-columns:1fr auto;row-gap:8px}
+  .lot-photo,.lot-row .spec{display:none}
+  .lot-row h3{grid-column:1/2;grid-row:1}
+  .lot-row .price{grid-column:2/3;grid-row:1}
+  .lot-detail{grid-column:1/3}
+  .steps{grid-template-columns:1fr}
+  .band-strip{grid-template-columns:1fr 1fr}
+  .band-strip figure:first-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="wordmark" href="#">Atrium<span>.</span></a>
+  <div class="nav-links"><a href="#lots">Lots</a><a href="#origins">Origins</a><a href="#subscribe">Subscribe</a><a href="about.html">About</a></div>
+  <a class="cart" href="#" id="cart">Cart (0)</a>
+</div></nav>
+
+<header class="wrap hero">
+  <div>
+    <p class="mono kicker enter">Single harvest lot · Roasted after you order</p>
+    <h1 class="enter d1">One farm.<br>One lot.<br><em>One harvest.</em></h1>
+    <p class="lede enter d2">We buy single lots. Every bag traces to a named farm, a named harvest, and a roast date that comes after your order.</p>
+    <div class="hero-cta enter d3">
+      <a class="btn primary" href="#lots">Shop current lots</a>
+      <a class="btn ghost" href="#subscribe">Subscribe</a>
+    </div>
+    <div class="hero-meta enter d3">
+      <div><span class="mono">Roasted</span> in Brooklyn, NY</div>
+      <div><span class="mono">Ship window</span> 24–48 h post-roast</div>
+    </div>
+  </div>
+  <aside class="lot-card enter d2">
+    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80" alt="Roasted coffee beans"/>
+    <div class="tag"></div>
+    <div class="inner">
+      <p class="mono lot-no">LOT Nº 07 — HARVEST 2026</p>
+      <h2 class="lot-name">Birhanu Choche, Guji</h2>
+      <dl>
+        <dt>Producer</dt><dd>Birhanu Choche</dd>
+        <dt>Altitude</dt><dd class="g">2,050 m</dd>
+        <dt>Process</dt><dd>Washed, 72 h ferment</dd>
+        <dt>Variety</dt><dd>74158</dd>
+        <dt>Tasting</dt><dd>Peach · Bergamot · Black tea</dd>
+        <dt>Remaining</dt><dd class="g">40 bags</dd>
+      </dl>
+      <div class="price-row">
+        <span class="price">$26 / 250 g</span>
+        <button class="btn primary" data-add="Lot 07">Add lot 07</button>
+      </div>
+    </div>
+  </aside>
+</header>
+
+<div class="wrap band enter d3">
+  <div class="band-strip">
+    <figure><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=80" alt="Poured coffee"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" alt="Roasting"></figure>
+    <figure><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Brewed cup"></figure>
+  </div>
+</div>
+
+<main class="wrap">
+<section id="about">
+  <p class="mono kicker">What we believe</p>
+  <ul class="principles">
+    <li><div><h3>Traceable, not certified</h3><p>Certifications are paperwork. We publish the farm, the lot ID, and the export documents.</p></div></li>
+    <li><div><h3>Coffee is an agricultural product</h3><p>It has a harvest year, like wine. We sell out and wait, rather than blend across seasons.</p></div></li>
+    <li><div><h3>Roast is a response</h3><p>Each lot gets its own roast, benchmarked against its own sample.</p></div></li>
+    <li><div><h3>Fresh means after your order</h3><p>We roast to order. Nothing sits on a shelf losing aroma while it waits for a buyer.</p></div></li>
+  </ul>
+</section>
+
+<section id="lots" class="perf">
+  <p class="mono kicker">Current lots</p>
+  <div class="reveal lot-row" data-lot="07">
+    <div class="lot-photo"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&h=260&q=80" alt="Lot 07 beans"></div>
+    <span class="mono lot-no">Nº 07</span><h3>Birhanu Choche, Guji, Ethiopia</h3><span class="mono spec">2,050 m · washed</span><span class="price">$26</span>
+    <div class="lot-detail"><p>72-hour ferment, dried 14 days on raised beds. Peak brightness 8–21 days post-roast. 40 bags remaining.</p></div>
+  </div>
+  <div class="reveal lot-row" data-lot="06">
+    <div class="lot-photo"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80" alt="Lot 06 brew"></div>
+    <span class="mono lot-no">Nº 06</span><h3>El Vergel, Tolima, Colombia</h3><span class="mono spec">1,650 m · natural</span><span class="price">$24</span>
+    <div class="lot-detail"><p>Pink Bourbon, 36-h anaerobic before drying. Cocoa nib, red plum. 12 bags remaining.</p></div>
+  </div>
+  <div class="reveal lot-row" data-lot="05">
+    <div class="lot-photo"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&h=260&q=80" alt="Lot 05 cup"></div>
+    <span class="mono lot-no">Nº 05</span><h3>Honokaa Estate, Hamakua, Hawaiʻi</h3><span class="mono spec">480 m · washed</span><span class="price">$31</span>
+    <div class="lot-detail"><p>Small island lot. Walnut, brown sugar, long finish. Last of the harvest. 6 bags remaining.</p></div>
+  </div>
+</section>
+
+<section id="origins">
+  <p class="mono kicker">Where it grows</p>
+  <div class="map-grid">
+    <svg class="globe" viewBox="0 0 400 400" aria-label="Origins plotted on a globe">
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#E8DDC9" stroke-width="1.5"/>
+      <ellipse cx="200" cy="200" rx="150" ry="150" fill="none" stroke="#E8DDC9" stroke-width="1"/>
+      <ellipse cx="200" cy="200" rx="60" ry="150" fill="none" stroke="#E8DDC9" stroke-width="1"/>
+      <ellipse cx="200" cy="200" rx="110" ry="150" fill="none" stroke="#E8DDC9" stroke-width="1"/>
+      <ellipse cx="200" cy="200" rx="150" ry="60" fill="none" stroke="#E8DDC9" stroke-width="1"/>
+      <ellipse cx="200" cy="200" rx="150" ry="110" fill="none" stroke="#E8DDC9" stroke-width="1"/>
+      <line x1="50" y1="200" x2="350" y2="200" stroke="#E8DDC9" stroke-width="1"/>
+      <line x1="200" y1="50" x2="200" y2="350" stroke="#E8DDC9" stroke-width="1"/>
+      <g class="region" id="r-07"><circle cx="200" cy="200" r="10"/></g>
+      <circle class="pin" cx="205" cy="255" r="5" data-r="r-07"/>
+      <circle class="pin" cx="150" cy="215" r="5" data-r="r-06"/>
+      <circle class="pin" cx="128" cy="140" r="5" data-r="r-05"/>
+      <circle cx="205" cy="255" r="14" fill="none" stroke="#C84A1F" stroke-width="1" opacity=".5"/>
+    </svg>
+    <div>
+      <div class="origin-row" data-pin="r-07"><span class="mono lot-no">Nº 07</span><h3>Guji zone, Oromia, Ethiopia</h3><span class="mono coords">5°54′N · 40°02′E</span></div>
+      <div class="origin-row" data-pin="r-06"><span class="mono lot-no">Nº 06</span><h3>Tolima, Colombia</h3><span class="mono coords">3°44′N · 75°15′W</span></div>
+      <div class="origin-row" data-pin="r-05"><span class="mono lot-no">Nº 05</span><h3>Hamakua coast, Hawaiʻi</h3><span class="mono coords">20°02′N · 155°29′W</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="subscribe">
+  <p class="mono kicker">Subscription</p>
+  <div class="tiers">
+    <div class="tier"><div><h3>Solo</h3><p class="freq mono">One 250 g bag</p></div><p>Your choice of lot, rotates or fixed. Pause anytime between roasts.</p><span class="price-lg">$22 / delivery</span></div>
+    <div class="tier"><div><h3>Two-lot</h3><p class="freq mono">Two 250 g bags</p></div><p>Two different lots per delivery, one washed and one natural, picked by our green team.</p><span class="price-lg">$42 / delivery</span></div>
+    <div class="tier"><div><h3>Full harvest</h3><p class="freq mono">1 kg, monthly</p></div><p>The complete harvest arc of one farm, month by month, as each lot lands.</p><span class="price-lg">$78 / delivery</span></div>
+  </div>
+</section>
+
+<section class="perf">
+  <p class="mono kicker">Process</p>
+  <div class="steps">
+    <div class="step"><div class="num">01</div><h3>Cup at origin</h3><p>We cup candidate lots with the producer before we commit.</p></div>
+    <div class="step"><div class="num">02</div><h3>Buy one lot</h3><p>Single-lot contracts. No blending, no substitutions.</p></div>
+    <div class="step"><div class="num">03</div><h3>Profile per lot</h3><p>Sample roasts and benchmarks until the lot tells us where it wants to be.</p></div>
+    <div class="step"><div class="num">04</div><h3>Roast to order</h3><p>Roasted after checkout, shipped 24–48 h later with the roast date on the bag.</p></div>
+  </div>
+</section>
+</main>
+
+<section class="camp">
+  <div class="wrap">
+    <p class="mono kicker">Next lot</p>
+    <h2 style="font-size:30px;max-width:22em">Lot 08 lands when the Guji samples clear the table.</h2>
+    <p>Restock notices go out once, when the lot is live. No weekly digest, no roast-day discount codes.</p>
+    <form id="camp-form"><input type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn primary" type="submit">Get the notice</button></form>
+    <p class="ok" id="camp-ok">Noted. You'll hear from us when lot 08 is live.</p>
+  </div>
+</section>
+
+<section class="press">
+  <div class="wrap">
+    <blockquote>"The most transparent lot system in American roasting right now. Atrium prints the paperwork."</blockquote>
+    <cite class="mono">— Coffee Insurrection, issue 41</cite>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Provenance</h4><p>Every lot's export documents and farm records are published. Ask and we'll send the PDF.</p></div>
+    <div><h4>Visit</h4><ul><li>Grand St, Brooklyn NY</li><li>Thu–Sun, 8–16</li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:hello@atrium.example">hello@atrium.example</a></li><li><a href="#">Wholesale enquiries</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul><li><a href="#">Instagram</a></li>
+    <li><a href="#">Importmate log</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Atrium Coffee LLC</span><span>OXBLOOD · BONE · INK</span></div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Lot detail">
+  <img id="m-img" src="" alt="">
+  <div class="inner">
+    <button class="x" id="m-x" aria-label="Close">×</button>
+    <p class="mono lot-no" id="m-no"></p>
+    <h2 class="lot-name" id="m-name"></h2>
+    <dl id="m-facts"></dl>
+    <div class="docs"><p class="mono" style="font-size:11px;color:var(--oxblood)">Provenance</p><p><a href="#">Export sheet (PDF)</a> · <a href="#">Farm record</a> · <a href="#">Contract Nº</a> 07/26</p></div>
+    <div class="price-row"><span class="price" id="m-price"></span><button class="btn primary" data-add="">Add</button></div>
+  </div>
+</div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <button class="x" id="d-x" aria-label="Close">×</button>
+  <h3>Cart</h3>
+  <div class="items" id="d-items"><p class="empty">Nothing in here yet.</p></div>
+  <div class="total"><span>Total</span><span id="d-total">$0</span></div>
+  <button class="btn primary" id="d-checkout" style="width:100%">Checkout</button>
+  <p class="note">Checkout runs through a payment link. Roasting starts the day after payment clears.</p>
+</aside>
+
+<script>
+const LOTS={
+ '07':{no:'Nº 07 · 2026',name:'Birhanu Choche, Guji, Ethiopia',img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80',price:26,facts:{Producer:'Birhanu Choche',Altitude:'2,050 m',Process:'Washed, 72 h ferment',Variety:'74158',Tasting:'Peach · Bergamot · Black tea',Remaining:'40 bags',Ferment:'72 h, fresh water',Drying:'14 days, raised beds'}},
+ '06':{no:'Nº 06 · 2026',name:'El Vergel, Tolima, Colombia',img:'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80',price:24,facts:{Producer:'El Vergel Estate',Altitude:'1,650 m',Process:'Natural, 36 h anaerobic',Variety:'Pink Bourbon',Tasting:'Cocoa nib · Red plum',Remaining:'12 bags'}},
+ '05':{no:'Nº 05 · 2025',name:'Honokaa Estate, Hamakua, Hawaiʻi',img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80',price:31,facts:{Producer:'Honokaa Estate',Altitude:'480 m',Process:'Washed',Variety:'Typica',Tasting:'Walnut · Brown sugar · Long finish',Remaining:'6 bags, last of harvest'}}
+};
+const $=id=>document.getElementById(id);
+const scrim=$('scrim');
+function open(el){el.classList.add('open');scrim.classList.add('open')}
+function closeAll(){['modal','drawer'].forEach(i=>$(i).classList.remove('open'));scrim.classList.remove('open')}
+scrim.addEventListener('click',closeAll);
+['m-x','d-x'].forEach(i=>$(i).addEventListener('click',closeAll));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+// lot rows open the modal
+document.querySelectorAll('.lot-row').forEach(row=>{
+  row.addEventListener('click',()=>{
+    const l=LOTS[row.dataset.lot];
+    $('m-img').src=l.img;$('m-no').textContent=l.no;$('m-name').textContent=l.name;
+    $('m-price').textContent='$'+l.price+' / 250 g';
+    $('m-facts').innerHTML=Object.entries(l.facts).map(([k,v])=>`<dt>${k}</dt><dd class="${k==='Remaining'||k==='Altitude'?'g':''}">${v}</dd>`).join('');
+    const btn=$('modal').querySelector('[data-add]');btn.dataset.add='Lot '+row.dataset.lot;btn.dataset.price=l.price;
+    open($('modal'));
+  });
+});
+
+// cart
+window.cartItems=[];
+function renderCart(){
+  const box=$('d-items');
+  if(!cartItems.length){box.innerHTML='<p class="empty">Nothing in here yet.</p>'}
+  else box.innerHTML=cartItems.map(i=>`<div class="item"><span>Lot ${i.lot} · Birhanu Choche 250 g<span style="color:var(--verdigris)"> · 1×</span></span><b>$${i.price}</b></div>`).join('');
+  $('d-total').textContent='$'+cartItems.reduce((s,i)=>s+i.price,0);
+  $('cart').textContent='Cart ('+cartItems.length+')';
+}
+// (names stay generic for lots 06/05; see lotData name)
+const NAME={'07':'Birhanu Choche 250 g','06':'El Vergel 250 g','05':'Honokaa Estate 250 g'};
+const _addHandlers=()=>{
+  document.querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const lot=btn.dataset.add.replace('Lot ','');
+    cartItems.push({lot,price:+(btn.dataset.price||{07:26,06:24,05:31}[lot])});
+    cartItems[cartItems.length-1].label=NAME[lot];
+    renderCart();
+    const t=btn.textContent;btn.textContent='Added ✓';btn.disabled=true;
+    setTimeout(()=>{btn.textContent=t;btn.disabled=false},1200);
+    closeAll();open($('drawer'));
+  }));
+};
+const oldRender=renderCart;
+renderCart=function(){
+  const box=$('d-items');
+  if(!cartItems.length){box.innerHTML='<p class="empty">Nothing in here yet.</p>'}
+  else box.innerHTML=cartItems.map(i=>`<div class="item"><span>${i.label}<span style="color:var(--verdigris)"> · 1×</span></span><b>$${i.price}</b></div>`).join('');
+  $('d-total').textContent='$'+cartItems.reduce((s,i)=>s+i.price,0);
+  $('cart').textContent='Cart ('+cartItems.length+')';
+};
+_addHandlers();
+$('d-checkout').addEventListener('click',()=>{
+  $('d-checkout').textContent='Payment link goes here';
+  setTimeout(()=>$('d-checkout').textContent='Checkout',1500);
+});
+$('cart').addEventListener('click',e=>{e.preventDefault();open($('drawer'))});
+
+// email
+$('camp-form').addEventListener('submit',e=>{e.preventDefault();$('camp-form').style.display='none';$('camp-ok').style.display='block'});
+
+// origin rows highlight pins on the globe
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// origin rows highlight pins on the globe
+document.querySelectorAll('.origin-row').forEach(row=>{
+  row.addEventListener('mouseenter',()=>{const p=document.querySelector('.pin[data-r="'+row.dataset.pin+'"]');if(p)p.style.transform='scale(1.6)'});
+  row.addEventListener('mouseleave',()=>{const p=document.querySelector('.pin[data-r="'+row.dataset.pin+'"]');if(p)p.style.transform=''});
+});
+</script>
+</body>
+</html>
